@@ -277,6 +277,7 @@
     gap: 1rem;
     align-items: center;
   }
+  .hero-note{margin-top:.85rem;font-size:.9rem;opacity:.75;}
   .btn-rust {
     display: inline-flex;
     align-items: center;
@@ -667,9 +668,7 @@
     font-size: clamp(2rem, 3.5vw, 3.25rem);
     line-height: 1.08;
   }
-  @media (min-width: 768px) {
-    .problems-section .section-title { white-space: nowrap; }
-  }
+  .problems-section .section-title { text-wrap: balance; }
   .problems-section .section-subtitle {
     color: var(--muted);
     font-size: clamp(1.125rem, 2vw, 1.3125rem);
@@ -723,6 +722,9 @@
     line-height: 1.6;
     color: rgba(30, 30, 30, 0.92);
   }
+a.problem-card{text-decoration:none;color:inherit;display:block;transition:transform .15s;}
+a.problem-card:hover{transform:translateY(-3px);}
+  .problems-grid--two { grid-template-columns: repeat(2, 1fr); }
   @media (max-width: 900px) {
     .problems-grid { grid-template-columns: repeat(2, 1fr); }
   }
@@ -1379,6 +1381,7 @@
     }
     .hero-lead { order: 4; margin-top: 0; }
     .hero-actions { order: 5; }
+    .hero-note { order: 5; }
     .hero-stat-strip { order: 6; margin-top: 1.5rem; }
     .hero-portrait { max-height: min(65vh, 598px); max-width: 88%; }
     .site-nav-toggle { display: inline-flex; }
