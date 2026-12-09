@@ -34,7 +34,7 @@
 <link rel="preload" href="fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/kalam-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=14">
+<link rel="stylesheet" href="styles.css?v=21">
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -431,7 +431,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <input type="hidden" name="_subject" value="Free Meta & Google ads review request">
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_next" value="https://ramayleads.com/thanks.html?form=audit">
-          <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="hp-wrap" aria-hidden="true">
+            <label for="a-hp">Website</label>
+            <input type="text" id="a-hp" name="_honey" class="hp-field" value="" tabindex="-1" autocomplete="off">
+          </div>
           <p class="form-intro">For service businesses with an active Meta and/or Google Ads account.</p>
           <div class="field"><label for="a1">Name *</label><input class="input" type="text" id="a1" name="name" required autocomplete="name"></div>
           <div class="field"><label for="a2">Email *</label><input class="input" type="email" id="a2" name="email" required autocomplete="email"></div>
@@ -456,7 +459,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <input type="hidden" name="_subject" value="General inquiry — service business landing">
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_next" value="https://ramayleads.com/thanks.html?form=inquiry">
-          <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="hp-wrap" aria-hidden="true">
+            <label for="i-hp">Website</label>
+            <input type="text" id="i-hp" name="_honey" class="hp-field" value="" tabindex="-1" autocomplete="off">
+          </div>
           <p class="form-intro">Ask about working together, pricing, or whether Meta and Google ads make sense for your market.</p>
           <div class="field"><label for="i1">Name *</label><input class="input" type="text" id="i1" name="name" required autocomplete="name"></div>
           <div class="field"><label for="i2">Email *</label><input class="input" type="email" id="i2" name="email" required autocomplete="email"></div>
@@ -720,6 +726,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   if (location.hash === '#audit') setForm('audit');
   else if (location.hash === '#inquiry') setForm('inquiry');
   else if (location.hash === '#contact-info') setForm('contact');
+
+  [fAudit, fInquiry].forEach((form) => {
+    if (!form) return;
+    form.addEventListener('submit', (event) => {
+      const honey = form.querySelector('input[name="_honey"]');
+      if (honey && honey.value.trim() !== '') {
+        event.preventDefault();
+        return false;
+      }
+    });
+  });
 
   const textMeFloat = document.getElementById('text-me-float');
   if (textMeFloat) {
